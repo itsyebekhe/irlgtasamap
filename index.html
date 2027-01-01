@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#12140f" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <title>SAN ANDREAS GPS // REAL WORLD RADAR</title>
   
   <!-- Leaflet CSS -->
@@ -452,6 +454,15 @@
         font-size: 20px;
       }
     }
+  
+    /* Mobile optimization */
+    @media (max-width: 640px) {
+      #top-hud { top: max(8px, env(safe-area-inset-top)); left: 8px; right: 8px; flex-direction: column; }
+      #search-container { max-width: 100%; }
+      .hud-panel button, .search-bar button { min-height: 44px; min-width: 44px; }
+      input, select { font-size: 16px !important; }
+    }
+    button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
   </style>
 </head>
 <body>
