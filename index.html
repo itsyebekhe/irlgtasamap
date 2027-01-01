@@ -463,6 +463,14 @@
       input, select { font-size: 16px !important; }
     }
     button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  
+    /* Polish */
+    .hud-panel { border-radius: 6px; backdrop-filter: blur(6px); }
+    button { transition: transform .08s ease, filter .15s ease; }
+    button:active { transform: scale(.96); }
+    button:hover { filter: brightness(1.15); }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-thumb { background: var(--sa-green); border-radius: 3px; }
   </style>
 </head>
 <body>
