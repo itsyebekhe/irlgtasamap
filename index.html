@@ -890,7 +890,7 @@
 
       navigator.geolocation.getCurrentPosition(
         (pos) => {
-          const { latitude, longitude, accuracy, heading } = pos.coords;
+          const { latitude, longitude, accuracy, heading, speed } = pos.coords; const sp=document.getElementById('speedometer'); if(sp) sp.textContent = Math.round((speed||0)*3.6)+' KM/H';
           updateUserLocation(latitude, longitude, accuracy, heading, centerNow);
           setStartPoint(L.latLng(latitude, longitude), 'My GPS Location');
           reverseGeocodeZone(latitude, longitude);
@@ -906,7 +906,7 @@
       if (!watchId) {
         watchId = navigator.geolocation.watchPosition(
           (pos) => {
-            const { latitude, longitude, accuracy, heading } = pos.coords;
+            const { latitude, longitude, accuracy, heading, speed } = pos.coords; const sp=document.getElementById('speedometer'); if(sp) sp.textContent = Math.round((speed||0)*3.6)+' KM/H';
             updateUserLocation(latitude, longitude, accuracy, heading, false);
           },
           () => {},
@@ -1340,5 +1340,6 @@
     locateUser(true);
   </script>
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");</script>
+<div id="speedometer" style="position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:1000;background:rgba(12,14,12,.92);border:2px solid #3a443a;border-radius:6px;padding:8px 12px;font-family:Anton,sans-serif;font-size:22px;color:#74d662">0 KM/H</div>
 </body>
 </html>
