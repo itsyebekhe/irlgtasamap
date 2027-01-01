@@ -1087,7 +1087,9 @@
         const turnList = document.getElementById('turn-list');
         turnList.innerHTML = '';
         route.legs[0].steps.forEach((step) => {
-          const text = step.maneuver.type.replace(/_/g, ' ').toUpperCase() + (step.name ? ` onto ${step.name}` : '');
+          const arrows = {left:'⬅️',right:'➡️','slight left':'↖️','slight right':'↗️','sharp left':'↙️','sharp right':'↘️',straight:'⬆️',uturn:'↩️'};
+          const arrow = arrows[step.maneuver.modifier] || '⬆️';
+          const text = arrow + ' ' + step.maneuver.type.replace(/_/g, ' ').toUpperCase() + (step.name ? ` onto ${step.name}` : '');
           const d = step.distance > 1000 ? `${(step.distance / 1000).toFixed(1)}km` : `${Math.round(step.distance)}m`;
           const div = document.createElement('div');
           div.className = 'turn-step';
